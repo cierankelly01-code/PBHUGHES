@@ -20,7 +20,9 @@ export const site = {
   emailIsReal: !email.startsWith("{{"),
   serviceArea: "Solihull & the West Midlands",
   gasSafeNo: process.env.NEXT_PUBLIC_GAS_SAFE_NO ?? "",
-  foundingYear: process.env.NEXT_PUBLIC_FOUNDING_YEAR ?? "",
+  // 1976 = "50 years" taken literally (Cieran's call, 2026-08) — env var
+  // overrides once Matthew confirms the real year
+  foundingYear: process.env.NEXT_PUBLIC_FOUNDING_YEAR ?? "1976",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 
