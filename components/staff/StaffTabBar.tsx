@@ -62,7 +62,7 @@ export default function StaffTabBar() {
             href={tab.href}
             aria-current={active ? "page" : undefined}
             className={`flex min-h-[62px] flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold ${
-              active ? "text-navy-800" : "text-steel"
+              active ? "text-navy-800" : "text-ink-faint"
             }`}
           >
             <svg

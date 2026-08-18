@@ -53,7 +53,7 @@ export default async function StaffJobsPage() {
         <div className="mt-6 space-y-8">
           {groups.map((group) => (
             <section key={group.status}>
-              <h2 className="flex items-baseline gap-2 text-sm font-bold uppercase tracking-[0.15em] text-steel">
+              <h2 className="flex items-baseline gap-2 text-sm font-bold uppercase tracking-[0.15em] text-ink-faint">
                 {STATUS_LABELS[group.status]}
                 <span className="tnum rounded-xs bg-paper-deep px-2 py-0.5 text-xs">
                   {group.jobs.length}

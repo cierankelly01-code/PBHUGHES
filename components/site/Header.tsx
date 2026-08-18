@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { supabaseConfigured } from "@/lib/env";
 
@@ -19,7 +19,15 @@ const NAV = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // measured, not hard-coded: a wrapped wordmark or font-load shift would
+  // otherwise open a seam between header and menu overlay
+  const [menuTop, setMenuTop] = useState(73);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (open && headerRef.current) setMenuTop(headerRef.current.offsetHeight);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,6 +46,7 @@ export default function Header() {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 transition-colors duration-[var(--dur-transition)] ${
         scrolled
           ? "bg-paper/85 backdrop-blur-md [-webkit-backdrop-filter:blur(12px)] border-b border-line"
@@ -49,7 +58,7 @@ export default function Header() {
           <span className="block font-display text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
             P.&#8202;B.&nbsp;Hughes
           </span>
-          <span className="block text-[0.62rem] font-medium uppercase tracking-[0.22em] text-steel">
+          <span className="block text-[0.62rem] font-medium uppercase tracking-[0.22em] text-ink-faint">
             Complete Building Maintenance
           </span>
         </Link>
@@ -93,11 +102,14 @@ export default function Header() {
         </button>
       </div>
 
-      {/* mobile menu — full navy takeover, big Besley links */}
+      {/* mobile menu — full navy takeover, big Besley links, staggered settle */}
       <div
         id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-0 top-[73px] z-40 flex flex-col bg-navy-900 lg:hidden"
+        inert={!open}
+        style={{ top: menuTop }}
+        className={`fixed inset-x-0 bottom-0 z-40 flex flex-col bg-navy-900 transition-opacity duration-[var(--dur-transition)] lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       >
         <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-1 px-8">
           {NAV.map((item, i) => (
@@ -105,8 +117,10 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="border-b border-line-navy py-4 font-display text-3xl font-bold text-on-navy"
-              style={{ transitionDelay: `${i * 40}ms` }}
+              className={`border-b border-line-navy py-4 font-display text-3xl font-bold text-on-navy transition-[opacity,transform] duration-[var(--dur-reveal)] ease-[var(--ease-enter)] motion-reduce:transition-none ${
+                open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+              }`}
+              style={{ transitionDelay: open ? `${i * 40}ms` : "0ms" }}
             >
               {item.label}
             </Link>

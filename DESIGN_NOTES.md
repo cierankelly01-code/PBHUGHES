@@ -38,3 +38,25 @@ tight tracking (-0.025em), medium/bold weights only, navy-on-paper restraint.
   `<html>` (script mutates it pre-hydration).
 - 320px + 844×390 landscape: zero horizontal overflow on all 7 public pages.
 - Console: clean after fixes.
+
+## Fresh-eyes review, round 1 — 71/100 (gate: ≥85, no category <7)
+Failing categories: proof placement 5, layout rhythm 6. All findings fixed:
+token guards everywhere (`PendingChip`/`EmailLink`/`PhoneCta`), Gas Safe badge
+beside every CTA, "References, not reviews." retitle, projects placeholder
+copy variant + filter suppression + close band, mobile call-bar footer
+clearance, ink-faint darkened to #5c6b79, hero card weighted, grain
+desktop-only.
+
+## Fresh-eyes review, round 2 — 76/100
+Fixed: privacy-page raw `{{PHONE}}`/`{{EMAIL}}` leak (now chip components,
+copy made state-agnostic); visitor-facing file paths removed from PhotoSlot /
+BeforeAfter (moved to `data-drop-path` attrs — README documents them);
+slider placeholder panels stripped to bare tones (no more clipped text);
+CTA honesty — "Get a quote" only renders when the form is actually live,
+otherwise "How to reach us"; references band rebuilt with three real,
+checkable actions (official Gas Safe register lookup, references, projects).
+**Rebutted:** og:image "hardcoded localhost" — it derives from
+`NEXT_PUBLIC_SITE_URL` via metadataBase; localhost is the correct dev
+default and the Coolify deploy sets the real domain (documented in
+.env.example + README). Screenshot-tooling artifacts (fixed bar frozen
+mid-page in full-page captures) fixed in scripts, not site.

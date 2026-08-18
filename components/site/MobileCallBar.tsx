@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { supabaseConfigured } from "@/lib/env";
@@ -11,6 +12,7 @@ import { supabaseConfigured } from "@/lib/env";
  */
 export default function MobileCallBar() {
   const [show, setShow] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 480);
@@ -18,6 +20,10 @@ export default function MobileCallBar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // a bar urging "how to reach us" is noise on the contact page itself —
+  // there it only earns its place if it can place a call
+  if (pathname === "/contact" && !site.phoneIsReal) return null;
 
   return (
     <div

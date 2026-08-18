@@ -11,7 +11,7 @@ export default function ThanksPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 py-[length:var(--space-section)] sm:px-8">
-        <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+        <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-faint">
           Enquiry sent
         </p>
         <h1

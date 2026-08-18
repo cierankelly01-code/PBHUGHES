@@ -22,7 +22,7 @@ export default async function ProjectsPage() {
     <>
       <section>
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-[length:var(--space-section)] sm:px-8 sm:pt-24">
-          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-faint">
             Recent work
           </p>
           <h1

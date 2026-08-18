@@ -28,7 +28,7 @@ export default async function ContactPage({
       {/* ============ PHONE-FIRST HERO ============ */}
       <section>
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-8 sm:pt-24">
-          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-faint">
             Contact
           </p>
           <h1
@@ -36,7 +36,9 @@ export default async function ContactPage({
             style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
             className="mt-5 max-w-[16ch] text-[length:var(--text-h1)] font-bold text-navy-900"
           >
-            The phone gets answered. Start there.
+            {site.phoneIsReal
+              ? "The phone gets answered. Start there."
+              : "Tell us what needs doing. We'll ring you back."}
           </h1>
 
           {site.phoneIsReal ? (
@@ -52,9 +54,10 @@ export default async function ContactPage({
             <p
               data-reveal
               style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
-              className="mt-6 font-display text-[clamp(1.8rem,1rem+3.5vw,3.5rem)] font-bold tracking-tight text-steel-light"
+              className="mt-6 flex flex-wrap items-center gap-3 font-display text-[clamp(1.8rem,1rem+3.5vw,3.5rem)] font-bold tracking-tight text-steel-light"
             >
-              0&#8202;— &#8202;— &#8202;— &#8202;— <PendingChip label="Number" />
+              <span aria-hidden="true">0&#8202;— &#8202;— &#8202;— &#8202;—</span>
+              <PendingChip label="Phone number" />
             </p>
           )}
 
@@ -65,8 +68,9 @@ export default async function ContactPage({
           >
             <GasSafeBadge />
             <p className="max-w-[44ch] text-ink-soft">
-              Answered by a Hughes, not a call centre. Under a floor when you
-              ring? Leave a message — we do call back.
+              {site.phoneIsReal
+                ? "Answered by a Hughes, not a call centre. Under a floor when you ring? Leave a message — we do call back."
+                : "The number lands here the moment it's confirmed. When it does, a Hughes answers it — not a call centre."}
             </p>
           </div>
         </div>

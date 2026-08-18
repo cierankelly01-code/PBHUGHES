@@ -90,14 +90,14 @@ export default function LandlordsPage() {
             The whole job, in the order it happens.
           </h2>
           <div className="mt-14 space-y-0">
-            {JOURNEY.map((step, i) => (
+            {JOURNEY.map((step) => (
               <article
                 key={step.n}
                 data-reveal
                 className="grid gap-4 border-t border-line py-10 last:border-b sm:grid-cols-[5rem_1fr] sm:gap-8"
               >
-                <span className="tnum font-display text-3xl font-bold text-steel">{step.n}</span>
-                <div className={i % 2 === 1 ? "lg:pl-24" : ""}>
+                <span className="tnum font-display text-3xl font-bold text-ink-faint">{step.n}</span>
+                <div>
                   <h3 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
                     {step.title}
                   </h3>

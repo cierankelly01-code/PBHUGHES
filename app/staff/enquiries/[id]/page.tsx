@@ -27,7 +27,7 @@ export default async function EnquiryDetailPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/staff/enquiries" className="text-sm font-semibold text-steel">
+        <Link href="/staff/enquiries" className="text-sm font-semibold text-ink-faint">
           ← All enquiries
         </Link>
         <h1 className="mt-2 font-display text-3xl font-bold text-navy-900">{enq.name}</h1>
@@ -61,32 +61,32 @@ export default async function EnquiryDetailPage({
 
       <dl className="space-y-3 rounded-md border border-line bg-card p-5">
         <div>
-          <dt className="text-xs font-bold uppercase tracking-[0.15em] text-steel">Phone</dt>
+          <dt className="text-xs font-bold uppercase tracking-[0.15em] text-ink-faint">Phone</dt>
           <dd className="tnum mt-0.5 font-semibold">{enq.phone}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-[0.15em] text-steel">Email</dt>
+          <dt className="text-xs font-bold uppercase tracking-[0.15em] text-ink-faint">Email</dt>
           <dd className="mt-0.5 font-semibold break-all">{enq.email}</dd>
         </div>
         {isLandlord ? (
           <>
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-steel">Properties</dt>
+              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-ink-faint">Properties</dt>
               <dd className="mt-0.5 font-semibold">{enq.property_count} · {enq.postcode_area}</dd>
             </div>
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-steel">Needs</dt>
+              <dt className="text-xs font-bold uppercase tracking-[0.15em] text-ink-faint">Needs</dt>
               <dd className="mt-0.5 font-semibold">{enq.need}</dd>
             </div>
           </>
         ) : (
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.15em] text-steel">Job type</dt>
+            <dt className="text-xs font-bold uppercase tracking-[0.15em] text-ink-faint">Job type</dt>
             <dd className="mt-0.5 font-semibold">{enq.job_type}</dd>
           </div>
         )}
         <div>
-          <dt className="text-xs font-bold uppercase tracking-[0.15em] text-steel">Message</dt>
+          <dt className="text-xs font-bold uppercase tracking-[0.15em] text-ink-faint">Message</dt>
           <dd className="mt-0.5 whitespace-pre-wrap">{enq.message}</dd>
         </div>
       </dl>

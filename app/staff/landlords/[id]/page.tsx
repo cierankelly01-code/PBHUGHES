@@ -45,7 +45,7 @@ export default async function LandlordDetailPage({
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/staff/landlords" className="text-sm font-semibold text-steel">
+        <Link href="/staff/landlords" className="text-sm font-semibold text-ink-faint">
           ← All landlords
         </Link>
         <h1 className="mt-2 font-display text-3xl font-bold text-navy-900">{landlord.name}</h1>
@@ -72,7 +72,7 @@ export default async function LandlordDetailPage({
       </div>
 
       <section>
-        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-steel">Properties</h2>
+        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-ink-faint">Properties</h2>
         {properties.length === 0 ? (
           <p className="mt-3 text-sm text-ink-faint">No properties on record yet.</p>
         ) : (

@@ -13,7 +13,7 @@ export default async function NewJobPage() {
 
   return (
     <div>
-      <Link href="/staff" className="text-sm font-semibold text-steel">
+      <Link href="/staff" className="text-sm font-semibold text-ink-faint">
         ← All jobs
       </Link>
       <h1 className="mt-2 font-display text-3xl font-bold text-navy-900">New job</h1>

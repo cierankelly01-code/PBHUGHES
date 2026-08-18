@@ -16,7 +16,7 @@ export default function ServicesPage() {
       {/* ============ HERO ============ */}
       <section>
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-8 sm:pt-24">
-          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-faint">
             What we do
           </p>
           <h1
@@ -62,14 +62,14 @@ export default function ServicesPage() {
                 data-reveal
                 className="grid scroll-mt-28 gap-4 border-t border-line py-12 last:border-b sm:grid-cols-[6rem_1fr] lg:grid-cols-[6rem_1fr_1.2fr] lg:gap-10"
               >
-                <span className="tnum font-display text-3xl font-bold text-steel">
+                <span className="tnum font-display text-3xl font-bold text-ink-faint">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
                     {s.title}
                   </h2>
-                  <p className="mt-2 text-[0.95rem] font-medium text-steel">{s.blurb}</p>
+                  <p className="mt-2 text-[0.95rem] font-medium text-ink-faint">{s.blurb}</p>
                 </div>
                 <p className="text-ink-soft sm:col-start-2 lg:col-start-3 lg:row-start-1 lg:self-center">
                   {s.detail}

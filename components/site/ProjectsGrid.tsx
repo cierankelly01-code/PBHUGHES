@@ -43,7 +43,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
           {shown.map((p) => (
             <article key={p.slug} className="grid gap-8 border-t border-line pt-12 lg:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-steel">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
                   {p.type} {`·`} {p.location}
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">

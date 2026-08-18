@@ -44,7 +44,7 @@ export default async function JobDetailPage({
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/staff" className="text-sm font-semibold text-steel">
+        <Link href="/staff" className="text-sm font-semibold text-ink-faint">
           ← All jobs
         </Link>
         <div className="mt-2 flex items-start justify-between gap-4">
@@ -110,7 +110,7 @@ export default async function JobDetailPage({
 
       {/* invoices on this job */}
       <section>
-        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-steel">Invoices</h2>
+        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-ink-faint">Invoices</h2>
         {(invoices ?? []).length > 0 ? (
           <ul className="mt-3 space-y-2">
             {(invoices ?? []).map((inv) => (
@@ -148,7 +148,7 @@ export default async function JobDetailPage({
 
       {/* photos */}
       <section>
-        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-steel">Photos</h2>
+        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-ink-faint">Photos</h2>
         <div className="mt-3">
           <PhotoUploader jobId={job.id} />
         </div>
@@ -199,7 +199,7 @@ export default async function JobDetailPage({
 
       {/* notes — append-only log */}
       <section>
-        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-steel">Notes</h2>
+        <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-ink-faint">Notes</h2>
         <form action={addJobNote} className="mt-3 flex gap-2">
           <input type="hidden" name="job_id" value={job.id} />
           <label htmlFor="note-body" className="sr-only">Add a note</label>

@@ -106,7 +106,7 @@ export default function AboutPage() {
       {/* ============ HERO ============ */}
       <section>
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 sm:px-8 sm:pt-24">
-          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-faint">
             Our story
           </p>
           <h1
@@ -136,7 +136,7 @@ export default function AboutPage() {
               <li key={m.title} data-reveal className="relative pl-10 sm:pl-16">
                 <span aria-hidden="true" className="timeline-dot" />
                 {m.year ? (
-                  <p className="tnum font-display text-lg font-bold text-steel">{m.year}</p>
+                  <p className="tnum font-display text-lg font-bold text-ink-faint">{m.year}</p>
                 ) : (
                   <p>
                     <PendingChip label={m.pendingYear ?? "Year"} />
@@ -187,7 +187,7 @@ export default function AboutPage() {
                   placeholder
                 />
                 <h3 className="mt-5 font-display text-2xl font-bold text-navy-900">{person.name}</h3>
-                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-steel">
+                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-ink-faint">
                   {person.role}
                 </p>
                 <p className="mt-3">
@@ -228,7 +228,7 @@ export default function AboutPage() {
                 style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}
                 className="flex items-baseline gap-5 border-t border-line-navy py-5 last:border-b"
               >
-                <span className="tnum shrink-0 font-display text-lg font-bold text-steel">
+                <span className="tnum shrink-0 font-display text-lg font-bold text-on-navy-soft">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <p className="font-display text-xl font-bold sm:text-2xl">{v}</p>

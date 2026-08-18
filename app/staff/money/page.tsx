@@ -98,7 +98,7 @@ export default async function MoneyPage() {
 
       {recentlyPaid.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-steel">
+          <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-ink-faint">
             Recently paid
           </h2>
           <ul className="mt-3 space-y-2">

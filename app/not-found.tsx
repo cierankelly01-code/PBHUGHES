@@ -12,8 +12,7 @@ export default function NotFound() {
         This page isn&rsquo;t where it should be.
       </h1>
       <p className="mt-4 max-w-[44ch] text-on-navy-soft">
-        Happens on the best jobs. The rest of the site&rsquo;s still standing —
-        or ring us and we&rsquo;ll point you the right way.
+        Happens on the best jobs. The rest of the site&rsquo;s still standing.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Link
@@ -28,6 +27,19 @@ export default function NotFound() {
           </a>
         ) : null}
       </div>
+      <nav aria-label="Site pages" className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+        {[
+          ["/services", "Services"],
+          ["/landlords", "Landlords"],
+          ["/projects", "Projects"],
+          ["/about", "Our story"],
+          ["/contact", "Contact"],
+        ].map(([href, label]) => (
+          <Link key={href} href={href} className="link-under text-on-navy-soft">
+            {label}
+          </Link>
+        ))}
+      </nav>
     </main>
   );
 }

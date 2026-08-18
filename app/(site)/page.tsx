@@ -16,7 +16,7 @@ export default function HomePage() {
           <div>
             <p
               data-reveal
-              className="text-xs font-semibold uppercase tracking-[0.22em] text-steel"
+              className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-faint"
             >
               Family run {`·`} {site.serviceArea}
             </p>
@@ -67,7 +67,7 @@ export default function HomePage() {
           >
             <div className="rounded-md border border-line bg-card p-8 shadow-[var(--shadow-raised)]">
               <p className="font-display text-5xl font-bold tracking-tight text-navy-900">
-                50<span className="text-steel">yrs</span>
+                50<span className="text-ink-faint">yrs</span>
               </p>
               <p className="mt-1 text-sm text-ink-soft">in the trade, three generations deep</p>
               <ul className="mt-6 space-y-3 border-t border-line pt-5 text-[0.95rem]">
@@ -110,7 +110,7 @@ export default function HomePage() {
                 style={{ "--reveal-delay": `${(i % 4) * 80}ms` } as React.CSSProperties}
                 className="group bg-card p-6 transition-colors duration-[var(--dur-transition)] hover:bg-navy-900"
               >
-                <span className="tnum block text-xs font-semibold text-steel group-hover:text-on-navy-soft">
+                <span className="tnum block text-xs font-semibold text-ink-faint group-hover:text-on-navy-soft">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="mt-4 block font-display text-xl font-bold text-navy-900 group-hover:text-on-navy">
@@ -147,7 +147,7 @@ export default function HomePage() {
               <li key={step} className="flex items-center gap-2">
                 <span className="rounded-sm border border-line-navy px-3.5 py-1.5">{step}</span>
                 {i < arr.length - 1 ? (
-                  <span aria-hidden="true" className="text-steel">
+                  <span aria-hidden="true" className="text-on-navy-soft">
                     →
                   </span>
                 ) : null}
@@ -191,7 +191,7 @@ export default function HomePage() {
                   label={`Photo: ${p.title.replace("[PLACEHOLDER] ", "")}`}
                   placeholder={p.placeholder}
                 />
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-steel">
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
                   {p.type} {`·`} {p.location}
                 </p>
                 <p className="link-under mt-1.5 inline-block font-display text-lg font-bold text-navy-900">
@@ -236,20 +236,33 @@ export default function HomePage() {
                 than read quotes a website could have made up:
               </p>
               <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3">
-                <a
-                  data-reveal
-                  href="https://www.gassaferegister.co.uk/find-an-engineer/"
-                  rel="noopener"
-                  target="_blank"
-                  className="group bg-card p-6 transition-colors duration-[var(--dur-transition)] hover:bg-navy-900"
-                >
-                  <span className="block font-display text-lg font-bold text-navy-900 group-hover:text-on-navy">
-                    Look us up on the Gas Safe register
-                  </span>
-                  <span className="mt-2 block text-sm text-ink-soft group-hover:text-on-navy-soft">
-                    The official register, run by the regulator — not by us.
-                  </span>
-                </a>
+                {site.gasSafeNo ? (
+                  <a
+                    data-reveal
+                    href="https://www.gassaferegister.co.uk/find-an-engineer/"
+                    rel="noopener"
+                    target="_blank"
+                    className="group bg-card p-6 transition-colors duration-[var(--dur-transition)] hover:bg-navy-900"
+                  >
+                    <span className="block font-display text-lg font-bold text-navy-900 group-hover:text-on-navy">
+                      Look us up on the Gas Safe register
+                    </span>
+                    <span className="tnum mt-2 block text-sm text-ink-soft group-hover:text-on-navy-soft">
+                      Search No. {site.gasSafeNo} on the official register — run
+                      by the regulator, not by us.
+                    </span>
+                  </a>
+                ) : (
+                  <div data-reveal className="bg-card p-6">
+                    <span className="block font-display text-lg font-bold text-navy-900">
+                      Check us on the Gas Safe register
+                    </span>
+                    <span className="mt-2 block text-sm text-ink-soft">
+                      Our registration number is being added to this page — ask
+                      us for it and look us up on the official register.
+                    </span>
+                  </div>
+                )}
                 <Link
                   data-reveal
                   style={{ "--reveal-delay": "80ms" } as React.CSSProperties}

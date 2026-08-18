@@ -20,12 +20,12 @@ export default function StaffLayout({ children }: { children: React.ReactNode })
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col bg-paper">
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-paper/90 px-5 py-3 backdrop-blur-md [-webkit-backdrop-filter:blur(12px)]">
         <Link href="/staff" className="font-display text-lg font-bold text-navy-900">
-          P.&#8202;B.&nbsp;Hughes <span className="font-sans text-sm font-medium text-steel">Office</span>
+          P.&#8202;B.&nbsp;Hughes <span className="font-sans text-sm font-medium text-ink-faint">Office</span>
         </Link>
         <Link
           href="/staff/settings"
           aria-label="Settings"
-          className="flex h-11 w-11 items-center justify-center rounded-sm text-steel hover:text-navy-800"
+          className="flex h-11 w-11 items-center justify-center rounded-sm text-ink-faint hover:text-navy-800"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <circle cx="12" cy="12" r="3" />
