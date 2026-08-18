@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
+/* ============================================================
+   PB HUGHES SERVICES — design tokens
+   Direction: established British trade firm, modernised.
+   Besley (Clarendon revival) display · Archivo body ·
+   deep navy on warm paper · steel accent · hairline rules.
+   Every colour/space/motion value below is the single source
+   of truth — components use tokens only.
+   ============================================================ */
+
+@theme {
+  /* ---- colour: navy anchor (sampled dark trade-signage blue) ---- */
+  --color-navy-950: #071523;
+  --color-navy-900: #0b1f33;
+  --color-navy-800: #102b45;
+  --color-navy-700: #17395c;
+  --color-navy-600: #1f4a77;
+  --color-navy-500: #2a5f96;
+  --color-navy-200: #b9c9da;
+  --color-navy-100: #d9e2ec;
+
+  /* ---- colour: warm paper ground ---- */
+  --color-paper: #f6f2ea;
+  --color-paper-deep: #efe9dd;
+  --color-card: #fbf8f2;
+
+  /* ---- colour: text ---- */
+  --color-ink: #14202c;
+  --color-ink-soft: #46525e;
+  --color-ink-faint: #6e7d8a;
+  --color-on-navy: #eef1ec;
+  --color-on-navy-soft: #a9bacb;
+
+  /* ---- colour: steel accent (the metallic nod, used sparingly) ---- */
+  --color-steel: #6e7d8a;
+  --color-steel-light: #aeb9c2;
+
+  /* ---- colour: hairlines ---- */
+  --color-line: #ddd6c9;
+  --color-line-navy: #24425f;
+
+  /* ---- colour: status (portal + cert pills) ---- */
+  --color-ok: #276b45;
+  --color-ok-soft: #e2efe6;
+  --color-warn: #8f6400;
+  --color-warn-soft: #f7ecd2;
+  --color-danger: #a83226;
+  --color-danger-soft: #f7e3e0;
+
+  /* ---- type families (loaded via next/font in layout) ---- */
+  --font-display: var(--font-besley), Georgia, serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  /* ---- radii: sturdy, not bubbly ---- */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* ---- shadows: low, warm, never floaty ---- */
+  --shadow-card: 0 1px 2px rgb(20 32 44 / 0.06), 0 4px 16px rgb(20 32 44 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(20 32 44 / 0.08), 0 12px 32px rgb(20 32 44 / 0.1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ---- motion tokens ---- */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 150ms;
+  --dur-transition: 280ms;
+  --dur-reveal: 550ms;
+
+  /* ---- fluid type scale ---- */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.5rem);
+  --text-h1: clamp(2.4rem, 1.7rem + 3vw, 4rem);
+  --text-h2: clamp(1.9rem, 1.45rem + 2vw, 3rem);
+  --text-h3: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem);
+  --text-lead: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+
+  /* ---- section rhythm ---- */
+  --space-section: clamp(5rem, 3.5rem + 6vw, 10rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   base
+   ============================================================ */
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* subtle paper grain — the texture that reads "printed", not "screen" */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+p { text-wrap: pretty; }
+
+::selection {
+  background: var(--color-navy-800);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy-600);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* styled scrollbar — quiet steel on paper */
+* { scrollbar-width: thin; scrollbar-color: var(--color-steel-light) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--color-steel-light); border-radius: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* prices, cert dates, invoice figures line up */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   link underline animation (public site prose + nav)
+   ============================================================ */
+
+.link-under {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-transition) var(--ease-enter);
+  padding-bottom: 2px;
+}
+.link-under:hover,
+.link-under:focus-visible { background-size: 100% 1px; }
+
+/* ============================================================
+   reveal system — IntersectionObserver adds .is-visible;
+   authors stagger siblings with data-reveal-delay
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--dur-reveal) var(--ease-enter),
+      transform var(--dur-reveal) var(--ease-enter);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

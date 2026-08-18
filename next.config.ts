@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Coolify/Docker deploy target — standalone server output (BUILD_PROMPT.md §2)
+  output: "standalone",
 };
 
 export default nextConfig;
