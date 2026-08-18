@@ -60,3 +60,18 @@ checkable actions (official Gas Safe register lookup, references, projects).
 default and the Coolify deploy sets the real domain (documented in
 .env.example + README). Screenshot-tooling artifacts (fixed bar frozen
 mid-page in full-page captures) fixed in scripts, not site.
+
+## Fresh-eyes review, round 3 — 77/100 (all categories ≥7; total still <85)
+Reviewer: "fix items 1–3 and this is an 85+ site the moment photos land."
+Fixed: sitewide AA contrast sweep — every text-bearing `text-steel` swapped
+to `text-ink-faint` (steel kept only for the decorative ghost number and
+underline decoration; navy-ground accents moved to `on-navy-soft`); contact
+hero now pending-aware ("Tell us what needs doing. We'll ring you back."
+until the phone exists); Gas Safe register card gated on the reg number so
+the site's own verification advice is always completable; landlords journey
+zig-zag indent removed (read as misalignment at 4 items); mobile call bar
+suppressed on /contact when it can't place a call; header menu animation
+made real (opacity+staggered settle, `inert` when closed) replacing dead
+transitionDelay code; menu offset measured from the header instead of
+hard-coded 73px; 404 gained a full site nav so it no longer strands
+visitors.
