@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import ProjectsGrid from "@/components/site/ProjectsGrid";
 import { getAllProjects } from "@/lib/websiteProjects";
 import { PhoneCta } from "@/components/site/Pending";
+import { supabaseConfigured } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -54,9 +55,11 @@ export default async function ProjectsPage() {
           </h2>
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-4">
             <PhoneCta />
-            <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
-              Or send the details over
-            </Link>
+            {supabaseConfigured ? (
+              <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
+                Or send the details over
+              </Link>
+            ) : null}
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { featuredProjects } from "@/lib/projects";
 import { testimonials } from "@/lib/testimonials";
 import PhotoSlot from "@/components/site/PhotoSlot";
 import { GasSafeBadge, PhoneCta } from "@/components/site/Pending";
+import { supabaseConfigured } from "@/lib/env";
 
 export default function HomePage() {
   return (
@@ -228,15 +229,54 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <div data-reveal className="mt-10 max-w-[60ch]">
-              <p className="text-[length:var(--text-lead)] text-ink-soft">
-                After 50 years, most of our work comes from people telling their
-                neighbours. We&rsquo;d rather you heard it from them than from us —{" "}
-                <a href={site.phoneHref} className="link-under font-semibold text-navy-800">
-                  ask us for references
-                </a>{" "}
-                and we&rsquo;ll put you in touch with recent customers.
+            <div className="mt-10">
+              <p data-reveal className="max-w-[60ch] text-[length:var(--text-lead)] text-ink-soft">
+                After 50 years, most of our work comes from people telling
+                their neighbours. We&rsquo;d rather you checked us out properly
+                than read quotes a website could have made up:
               </p>
+              <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3">
+                <a
+                  data-reveal
+                  href="https://www.gassaferegister.co.uk/find-an-engineer/"
+                  rel="noopener"
+                  target="_blank"
+                  className="group bg-card p-6 transition-colors duration-[var(--dur-transition)] hover:bg-navy-900"
+                >
+                  <span className="block font-display text-lg font-bold text-navy-900 group-hover:text-on-navy">
+                    Look us up on the Gas Safe register
+                  </span>
+                  <span className="mt-2 block text-sm text-ink-soft group-hover:text-on-navy-soft">
+                    The official register, run by the regulator — not by us.
+                  </span>
+                </a>
+                <Link
+                  data-reveal
+                  style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+                  href="/contact"
+                  className="group bg-card p-6 transition-colors duration-[var(--dur-transition)] hover:bg-navy-900"
+                >
+                  <span className="block font-display text-lg font-bold text-navy-900 group-hover:text-on-navy">
+                    Ask us for references
+                  </span>
+                  <span className="mt-2 block text-sm text-ink-soft group-hover:text-on-navy-soft">
+                    We&rsquo;ll put you in touch with recent customers directly.
+                  </span>
+                </Link>
+                <Link
+                  data-reveal
+                  style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+                  href="/projects"
+                  className="group bg-card p-6 transition-colors duration-[var(--dur-transition)] hover:bg-navy-900"
+                >
+                  <span className="block font-display text-lg font-bold text-navy-900 group-hover:text-on-navy">
+                    Judge the work itself
+                  </span>
+                  <span className="mt-2 block text-sm text-ink-soft group-hover:text-on-navy-soft">
+                    Before-and-after photos of real jobs, as they come in.
+                  </span>
+                </Link>
+              </div>
             </div>
           )}
         </div>
@@ -250,9 +290,11 @@ export default function HomePage() {
           </h2>
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-4">
             <PhoneCta />
-            <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
-              Or send the details over
-            </Link>
+            {supabaseConfigured ? (
+              <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
+                Or send the details over
+              </Link>
+            ) : null}
           </div>
           <div data-reveal className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
             <GasSafeBadge />

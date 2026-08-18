@@ -47,6 +47,7 @@ for (const [label, viewport] of [
     );
     if (overflow > 1) failures.push(`${label}: ${path} horizontal overflow ${overflow}px`);
   }
+  await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.screenshot({ path: `.screenshots/gauntlet-home-${label.replace("px", "")}.png`, fullPage: false });
   await page.close();
   console.log(`${label} sweep done`);

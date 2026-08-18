@@ -30,6 +30,9 @@ export default function PhotoSlot({
       <div
         role="img"
         aria-label={`${label} (photo to follow)`}
+        // drop-in path stays machine-readable for Cieran (inspect element /
+        // README), never visitor-facing
+        data-drop-path={`/public${src}`}
         className={`${aspect} ${className} flex flex-col justify-between overflow-hidden rounded-md border p-4 ${
           tone === "navy"
             ? "border-line-navy bg-navy-800 text-on-navy-soft"
@@ -39,10 +42,7 @@ export default function PhotoSlot({
         <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em]">
           Photo to follow
         </span>
-        <span className="text-xs leading-snug">
-          {label}
-          <span className="mt-1 block font-mono text-[0.65rem] break-all opacity-70">/public{src}</span>
-        </span>
+        <span className="text-xs leading-snug">{label}</span>
       </div>
     );
   }

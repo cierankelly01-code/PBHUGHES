@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { EmailLink, PendingChip } from "@/components/site/Pending";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -31,8 +32,9 @@ export default function PrivacyPage() {
           <div>
             <h2 className="font-display text-2xl font-bold text-navy-900">What we collect and why</h2>
             <p className="mt-3">
-              The enquiry forms ask for your name, phone number, email address
-              and what the job is. Landlords can also tell us how many
+              When you contact us through this site — by enquiry form, email
+              or phone — we get your name, contact details and whatever you
+              tell us about the job. Landlords may also tell us how many
               properties they have and the postcode area. We collect this for
               one reason: so we can contact you about the work you asked about.
               The legal basis is &ldquo;legitimate interest&rdquo; — you asked us to get
@@ -43,12 +45,13 @@ export default function PrivacyPage() {
           <div>
             <h2 className="font-display text-2xl font-bold text-navy-900">Where it lives and how long we keep it</h2>
             <p className="mt-3">
-              Enquiries are stored securely in our booking system (hosted by
-              Supabase in the EU) and may trigger an email notification to us
-              (sent via Resend). We keep enquiry details while the job is live
-              and for up to two years afterwards, in case you come back to us
-              about the same work. Job records we&rsquo;re legally required to keep
-              (like gas safety certificates) are kept as long as the law says.
+              Enquiry details are stored securely in our booking system
+              (hosted by Supabase in the EU) and may trigger an email
+              notification to us (sent via Resend). We keep them while the job
+              is live and for up to two years afterwards, in case you come
+              back to us about the same work. Job records we&rsquo;re legally
+              required to keep (like gas safety certificates) are kept as long
+              as the law says.
             </p>
           </div>
 
@@ -56,15 +59,19 @@ export default function PrivacyPage() {
             <h2 className="font-display text-2xl font-bold text-navy-900">Your rights</h2>
             <p className="mt-3">
               You can ask us what we hold about you, ask us to correct it, or
-              ask us to delete it. Ring{" "}
-              <a href={site.phoneHref} className="link-under tnum font-semibold text-navy-800">
-                {site.phone}
-              </a>{" "}
-              or email{" "}
-              <a href={`mailto:${site.email}`} className="link-under font-semibold text-navy-800">
-                {site.email}
-              </a>{" "}
-              and we&rsquo;ll sort it. If you&rsquo;re not happy with how we&rsquo;ve handled
+              ask us to delete it. Ring us{" "}
+              {site.phoneIsReal ? (
+                <>
+                  on{" "}
+                  <a href={site.phoneHref} className="link-under tnum font-semibold text-navy-800">
+                    {site.phone}
+                  </a>
+                </>
+              ) : (
+                <PendingChip label="Phone number" />
+              )}{" "}
+              or email <EmailLink className="link-under font-semibold text-navy-800" /> and
+              we&rsquo;ll sort it. If you&rsquo;re not happy with how we&rsquo;ve handled
               your data, you can complain to the Information Commissioner&rsquo;s
               Office at{" "}
               <a href="https://ico.org.uk" className="link-under font-semibold text-navy-800" rel="noopener">
@@ -78,9 +85,10 @@ export default function PrivacyPage() {
             <h2 className="font-display text-2xl font-bold text-navy-900">Cookies</h2>
             <p className="mt-3">
               No tracking, no advertising, no analytics. The only cookies this
-              site uses are the essential ones that keep our own staff signed
-              in to the office area. That&rsquo;s why there&rsquo;s no cookie banner —
-              there&rsquo;s nothing to consent to.
+              site can set are the essential ones that keep our own staff
+              signed in to the private office area we use to run jobs — as a
+              visitor you get none at all. That&rsquo;s why there&rsquo;s no cookie
+              banner — there&rsquo;s nothing to consent to.
             </p>
           </div>
         </div>

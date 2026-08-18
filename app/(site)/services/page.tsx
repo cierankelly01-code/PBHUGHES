@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { PhoneCta } from "@/components/site/Pending";
+import { supabaseConfigured } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -85,9 +86,11 @@ export default function ServicesPage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <PhoneCta />
-              <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
-                Send us the details
-              </Link>
+              {supabaseConfigured ? (
+                <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
+                  Send us the details
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>

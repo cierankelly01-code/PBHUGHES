@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { supabaseConfigured } from "@/lib/env";
 
 /**
  * One consistent treatment for every pending business fact — the text
@@ -54,9 +55,11 @@ export function PhoneCta({
       </a>
     );
   }
+  // no phone yet: "Get a quote" only if the form is live behind /contact —
+  // a CTA must never promise more than the page can deliver
   return (
     <Link href="/contact" className={`${base} ${className}`}>
-      Get a quote
+      {supabaseConfigured ? "Get a quote" : "How to reach us"}
     </Link>
   );
 }

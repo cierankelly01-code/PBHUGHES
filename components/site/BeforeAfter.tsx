@@ -23,16 +23,10 @@ export default function BeforeAfter({
   return (
     <figure>
       <div className="relative aspect-[4/3] select-none overflow-hidden rounded-md border border-line">
-        {/* AFTER — full bleed underneath */}
+        {/* AFTER — full bleed underneath. Placeholder panels stay bare —
+            the corner chips label the sides; drop-in paths live in data attrs. */}
         {placeholder ? (
-          <div className="absolute inset-0 flex items-end bg-navy-800 p-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-on-navy-soft">
-              After — photo to follow
-              <span className="mt-1 block font-mono normal-case tracking-normal opacity-70">
-                /public{pair.after}
-              </span>
-            </span>
-          </div>
+          <div className="absolute inset-0 bg-navy-800" data-drop-path={`/public${pair.after}`} />
         ) : (
           <Image src={pair.after} alt="After" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         )}
@@ -44,14 +38,7 @@ export default function BeforeAfter({
           aria-hidden="true"
         >
           {placeholder ? (
-            <div className="absolute inset-0 flex items-end bg-paper-deep p-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
-                Before — photo to follow
-                <span className="mt-1 block font-mono normal-case tracking-normal opacity-70">
-                  /public{pair.before}
-                </span>
-              </span>
-            </div>
+            <div className="absolute inset-0 bg-paper-deep" data-drop-path={`/public${pair.before}`} />
           ) : (
             <Image src={pair.before} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           )}
@@ -92,8 +79,11 @@ export default function BeforeAfter({
           After
         </span>
       </div>
-      {pair.caption ? (
-        <figcaption className="mt-2 text-sm italic text-ink-faint">{pair.caption}</figcaption>
+      {pair.caption || placeholder ? (
+        <figcaption className="mt-2 text-sm italic text-ink-faint">
+          {pair.caption}
+          {placeholder ? (pair.caption ? " — photos to follow" : "Photos to follow") : null}
+        </figcaption>
       ) : null}
     </figure>
   );

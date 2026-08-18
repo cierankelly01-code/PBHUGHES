@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import { supabaseConfigured } from "@/lib/env";
 
 /**
  * Sticky bottom call bar on phones — appears after the hero is scrolled past
@@ -42,7 +43,7 @@ export default function MobileCallBar() {
         tabIndex={show ? 0 : -1}
         className="flex min-h-[52px] items-center justify-center bg-navy-800 text-[0.95rem] font-semibold text-on-navy"
       >
-        Get a quote
+        {supabaseConfigured ? "Get a quote" : "How to reach us"}
       </Link>
     </div>
   );
