@@ -84,17 +84,15 @@ export default function LandlordsPage() {
               <article
                 key={step.n}
                 data-reveal
-                className={`grid gap-4 border-t border-line py-10 last:border-b sm:grid-cols-[5rem_1fr] sm:gap-8 lg:grid-cols-[5rem_1fr_1fr] ${
-                  i % 2 === 1 ? "lg:[&>p]:col-start-3" : ""
-                }`}
+                className="grid gap-4 border-t border-line py-10 last:border-b sm:grid-cols-[5rem_1fr] sm:gap-8"
               >
                 <span className="tnum font-display text-3xl font-bold text-steel">{step.n}</span>
-                <h3 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="text-ink-soft sm:col-start-2 lg:col-auto lg:row-start-1 lg:row-span-2 lg:self-center lg:[&:not(:last-child)]:col-start-3">
-                  {step.body}
-                </p>
+                <div className={i % 2 === 1 ? "lg:pl-24" : ""}>
+                  <h3 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 max-w-[58ch] text-ink-soft">{step.body}</p>
+                </div>
               </article>
             ))}
           </div>

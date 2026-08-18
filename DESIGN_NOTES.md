@@ -22,3 +22,19 @@ tight tracking (-0.025em), medium/bold weights only, navy-on-paper restraint.
 - **Noted for polish pass:** mobile services column is long (8 stacked cards);
   consider compacting below 640px. Landlord journey chips wrap with orphan
   "Maintain" at 390px — acceptable, revisit in gauntlet.
+
+## Steps 3–11 — full-site critique pass (all pages, 1440 + 390)
+- **Bug found & fixed:** /landlords journey grid — steps 01/03 squeezed body
+  copy into the 5rem number column (grid col-start override conflict).
+  Replaced clever grid-column alternation with a plain `lg:pl-24` indent on
+  even steps. Lesson: offset with padding, not grid repositioning.
+- Services three-column article grid verified working; projects
+  before/after slider renders with handle + honest "Example entry" badges.
+
+## Veteran's Gauntlet (automated slice, scripts/gauntlet.mjs)
+- **JS-off failure found & fixed:** `[data-reveal]` opacity:0 CSS applied
+  without JS running → content invisible. Gated reveal CSS on an `.js` html
+  class set by a blocking inline script; `suppressHydrationWarning` on
+  `<html>` (script mutates it pre-hydration).
+- 320px + 844×390 landscape: zero horizontal overflow on all 7 public pages.
+- Console: clean after fixes.
