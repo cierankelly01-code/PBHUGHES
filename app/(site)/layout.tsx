@@ -2,6 +2,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import MobileCallBar from "@/components/site/MobileCallBar";
 import RevealObserver from "@/components/Reveal";
+import JsonLd from "@/components/site/JsonLd";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <MobileCallBar />
       <RevealObserver />
+      <JsonLd />
     </>
   );
 }

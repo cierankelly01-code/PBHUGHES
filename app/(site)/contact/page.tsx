@@ -102,7 +102,7 @@ export default async function ContactPage({
                           {s.title}
                         </option>
                       ))}
-                      <option value="not-sure">Not sure — it's just broken</option>
+                      <option value="not-sure">Not sure — it&rsquo;s just broken</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2">

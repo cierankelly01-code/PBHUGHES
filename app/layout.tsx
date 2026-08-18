@@ -22,6 +22,15 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: `Family-run building maintenance in ${site.serviceArea}. Gas engineers by trade — refurbs, extensions, heating and landlord property care, three generations deep.`,
+  openGraph: {
+    siteName: site.name,
+    type: "website",
+    locale: "en_GB",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

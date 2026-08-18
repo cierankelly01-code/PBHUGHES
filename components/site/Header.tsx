@@ -25,8 +25,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // close the menu on navigation, and lock body scroll while it's open
-  useEffect(() => setOpen(false), [pathname]);
+  // lock body scroll while the mobile menu is open
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     return () => {
@@ -102,6 +101,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpen(false)}
               className="border-b border-line-navy py-4 font-display text-3xl font-bold text-on-navy"
               style={{ transitionDelay: `${i * 40}ms` }}
             >
