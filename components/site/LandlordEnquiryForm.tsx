@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { supabaseConfigured } from "@/lib/env";
+import { EmailLink, PendingChip } from "@/components/site/Pending";
 
 /**
  * Landlord enquiry form — plain HTML POST so it works with JS disabled.
@@ -17,14 +18,20 @@ export default function LandlordEnquiryForm() {
           Tell us what you&rsquo;ve bought or what you&rsquo;re planning and
           we&rsquo;ll talk it through properly.
         </p>
-        <a
-          href={site.phoneHref}
-          className="tnum mt-6 inline-block rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy hover:bg-navy-700"
-        >
-          Call {site.phone}
-        </a>
+        {site.phoneIsReal ? (
+          <a
+            href={site.phoneHref}
+            className="tnum mt-6 inline-block rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy hover:bg-navy-700"
+          >
+            Call {site.phone}
+          </a>
+        ) : (
+          <p className="mt-6">
+            <PendingChip label="Phone number" />
+          </p>
+        )}
         <p className="mt-3 text-sm text-ink-faint">
-          Or email <a className="link-under font-medium" href={`mailto:${site.email}`}>{site.email}</a>
+          Or email <EmailLink className="link-under font-medium" />
         </p>
       </div>
     );

@@ -8,26 +8,30 @@ import BeforeAfter from "@/components/site/BeforeAfter";
 export default function ProjectsGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<ProjectType | "All">("All");
   const shown = filter === "All" ? projects : projects.filter((p) => p.type === filter);
+  // chips governing three items is worse than no chips — earn them first
+  const showFilters = projects.length >= 6;
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-2">
-        {(["All", ...PROJECT_TYPES] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            aria-pressed={filter === t}
-            onClick={() => setFilter(t)}
-            className={`rounded-sm border px-4 py-2 text-sm font-semibold transition-colors duration-[var(--dur-micro)] ${
-              filter === t
-                ? "border-navy-800 bg-navy-800 text-on-navy"
-                : "border-line bg-card text-ink-soft hover:border-navy-700 hover:text-navy-800"
-            }`}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
+      {showFilters ? (
+        <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-2">
+          {(["All", ...PROJECT_TYPES] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={filter === t}
+              onClick={() => setFilter(t)}
+              className={`rounded-sm border px-4 py-2 text-sm font-semibold transition-colors duration-[var(--dur-micro)] ${
+                filter === t
+                  ? "border-navy-800 bg-navy-800 text-on-navy"
+                  : "border-line bg-card text-ink-soft hover:border-navy-700 hover:text-navy-800"
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {shown.length === 0 ? (
         <p className="mt-12 max-w-[50ch] text-ink-soft">

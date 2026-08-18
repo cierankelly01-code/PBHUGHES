@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { PhoneCta } from "@/components/site/Pending";
 
 export const metadata: Metadata = {
   title: "Got it",
@@ -31,12 +31,7 @@ export default function ThanksPage() {
           the callback:
         </p>
         <div data-reveal style={{ "--reveal-delay": "240ms" } as React.CSSProperties} className="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href={site.phoneHref}
-            className="tnum rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy hover:bg-navy-700"
-          >
-            Call {site.phone}
-          </a>
+          <PhoneCta />
           <Link href="/" className="link-under py-3.5 font-semibold text-navy-800">
             Back to the site
           </Link>

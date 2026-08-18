@@ -41,7 +41,7 @@ export default function PhotoSlot({
         </span>
         <span className="text-xs leading-snug">
           {label}
-          <span className="mt-1 block font-mono text-[0.65rem] opacity-70">/public{src}</span>
+          <span className="mt-1 block font-mono text-[0.65rem] break-all opacity-70">/public{src}</span>
         </span>
       </div>
     );

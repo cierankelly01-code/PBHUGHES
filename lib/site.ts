@@ -7,6 +7,7 @@
  */
 
 const phone = process.env.NEXT_PUBLIC_PHONE ?? "{{PHONE}}";
+const email = process.env.NEXT_PUBLIC_EMAIL ?? "{{EMAIL}}";
 
 export const site = {
   name: "PB Hughes Services",
@@ -15,7 +16,8 @@ export const site = {
   /** tel: href — strips spaces; falls back to /contact while phone is a placeholder */
   phoneHref: phone.startsWith("{{") ? "/contact" : `tel:${phone.replace(/\s+/g, "")}`,
   phoneIsReal: !phone.startsWith("{{"),
-  email: process.env.NEXT_PUBLIC_EMAIL ?? "{{EMAIL}}",
+  email,
+  emailIsReal: !email.startsWith("{{"),
   serviceArea: "Solihull & the West Midlands",
   gasSafeNo: process.env.NEXT_PUBLIC_GAS_SAFE_NO ?? "",
   foundingYear: process.env.NEXT_PUBLIC_FOUNDING_YEAR ?? "",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, heritageLine } from "@/lib/site";
+import { EmailLink } from "@/components/site/Pending";
 
 /**
  * Footer as a designed destination: navy ground, oversized wordmark,
@@ -25,15 +26,15 @@ export default function Footer() {
             <address className="mt-4 space-y-2 not-italic">
               <p className="font-semibold">{site.name}</p>
               <p className="text-on-navy-soft">{site.serviceArea}</p>
+              {site.phoneIsReal ? (
+                <p>
+                  <a href={site.phoneHref} className="link-under tnum font-semibold">
+                    {site.phone}
+                  </a>
+                </p>
+              ) : null}
               <p>
-                <a href={site.phoneHref} className="link-under tnum font-semibold">
-                  {site.phone}
-                </a>
-              </p>
-              <p>
-                <a href={`mailto:${site.email}`} className="link-under text-on-navy-soft">
-                  {site.email}
-                </a>
+                <EmailLink className="link-under text-on-navy-soft" tone="navy" />
               </p>
             </address>
           </div>
@@ -82,6 +83,8 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.name}. Family run, three generations.
         </p>
       </div>
+      {/* clearance for the fixed mobile call bar — nothing hides behind it */}
+      <div aria-hidden="true" className="h-[calc(52px+env(safe-area-inset-bottom))] sm:hidden" />
     </footer>
   );
 }

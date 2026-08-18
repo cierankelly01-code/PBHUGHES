@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site, heritageLine } from "@/lib/site";
 import PhotoSlot from "@/components/site/PhotoSlot";
+import { PendingChip, PhoneCta } from "@/components/site/Pending";
 
 export const metadata: Metadata = {
   title: "Our story",
@@ -9,12 +10,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Milestones — {{...}} labels are placeholders awaiting real dates from the
- * family (CLIENT_TODO.md). Do not invent years.
+ * Milestones — `pendingYear` renders as a designed "to confirm" chip until
+ * the family supplies real dates (CLIENT_TODO.md). Never invent years.
  */
 const MILESTONES = [
   {
-    year: "{{FOUNDING_YEAR}}",
+    year: site.foundingYear || null,
+    pendingYear: "Founding year",
     title: "Phil picks up the tools",
     body: "Phil Hughes starts the firm that still carries his name. Gas and heating first, then whatever the customers needed next — which turned out to be everything.",
     archive: {
@@ -25,6 +27,7 @@ const MILESTONES = [
   },
   {
     year: "The van years",
+    pendingYear: null,
     title: "Ten-plus vans on the road",
     body: "At its height the firm ran more than ten vans of tradesmen across the West Midlands. If you lived round here, odds are a PB Hughes van was parked on your street at some point.",
     archive: {
@@ -34,7 +37,8 @@ const MILESTONES = [
     },
   },
   {
-    year: "{{CORGI_YEAR}}",
+    year: null,
+    pendingYear: "CORGI year",
     title: "CORGI registered",
     body: "Gas registration meant CORGI back then. When the register became Gas Safe in 2009, we carried straight over — same firm, same standard, new badge.",
     archive: {
@@ -44,43 +48,47 @@ const MILESTONES = [
     },
   },
   {
-    year: "{{MATTHEW_YEAR}}",
+    year: null,
+    pendingYear: "Handover year",
     title: "Matthew takes it on",
     body: "Phil's son Matthew grew up around the trade and took over the running of the firm. Smaller and tighter than the ten-van days — deliberately. Every job gets a Hughes on it.",
     archive: null,
   },
   {
-    year: "{{WILL_YEAR}}",
+    year: null,
+    pendingYear: "Year Will joined",
     title: "Will makes it three generations",
     body: "Matthew's son Will joined the firm. Three generations in, the surname on the van is still the person turning up to your door.",
     archive: null,
   },
   {
     year: "Today",
+    pendingYear: null,
     title: "Same standards, better tools",
     body: "Fifty years of doing it properly, now with certificate tracking, photo records of every job, and one number that always gets answered by a Hughes.",
     archive: null,
   },
 ] as const;
 
+/** Bios are drafts awaiting sign-off — flagged with a designed chip, not raw brackets. */
 const TEAM = [
   {
     name: "Phil Hughes",
     role: "Founder",
     photo: "/team/phil.jpg",
-    bio: "[PLACEHOLDER BIO — for client sign-off] Started the firm 50 years ago with a van and a gas qualification. Built it into one of the busiest maintenance firms in the area. Still the standard everything gets measured against.",
+    bio: "Started the firm 50 years ago with a van and a gas qualification. Built it into one of the busiest maintenance firms in the area. Still the standard everything gets measured against.",
   },
   {
     name: "Matthew Hughes",
     role: "Director",
     photo: "/team/matthew.jpg",
-    bio: "[PLACEHOLDER BIO — for client sign-off] Runs the business day to day. If you ring the number on this site, this is usually who answers. Prices the work, runs the jobs, makes the call when your certificate's due.",
+    bio: "Runs the business day to day. If you ring the number on this site, this is usually who answers. Prices the work, runs the jobs, makes the call when your certificate's due.",
   },
   {
     name: "Will Hughes",
     role: "Third generation",
     photo: "/team/will.jpg",
-    bio: "[PLACEHOLDER BIO — for client sign-off] Matthew's son, on the tools and learning the trade the same way his dad did — by doing every job that comes through the door properly.",
+    bio: "Matthew's son, on the tools and learning the trade the same way his dad did — by doing every job that comes through the door properly.",
   },
 ] as const;
 
@@ -127,7 +135,13 @@ export default function AboutPage() {
             {MILESTONES.map((m) => (
               <li key={m.title} data-reveal className="relative pl-10 sm:pl-16">
                 <span aria-hidden="true" className="timeline-dot" />
-                <p className="tnum font-display text-lg font-bold text-steel">{m.year}</p>
+                {m.year ? (
+                  <p className="tnum font-display text-lg font-bold text-steel">{m.year}</p>
+                ) : (
+                  <p>
+                    <PendingChip label={m.pendingYear ?? "Year"} />
+                  </p>
+                )}
                 <h2 className="mt-1 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
                   {m.title}
                 </h2>
@@ -139,7 +153,7 @@ export default function AboutPage() {
                       alt={m.archive.caption}
                       label={m.archive.label}
                       aspect="aspect-[4/3]"
-                    placeholder
+                      placeholder
                     />
                     <figcaption className="mt-2 text-sm italic text-ink-faint">
                       {m.archive.caption}
@@ -176,7 +190,10 @@ export default function AboutPage() {
                 <p className="text-sm font-semibold uppercase tracking-[0.15em] text-steel">
                   {person.role}
                 </p>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{person.bio}</p>
+                <p className="mt-3">
+                  <PendingChip label="Draft bio, awaiting sign-off" />
+                </p>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{person.bio}</p>
               </article>
             ))}
           </div>
@@ -228,12 +245,7 @@ export default function AboutPage() {
             Fifty years in, we still answer the phone.
           </h2>
           <div data-reveal className="mt-8">
-            <a
-              href={site.phoneHref}
-              className="tnum inline-block rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy transition-colors duration-[var(--dur-micro)] hover:bg-navy-700"
-            >
-              Call {site.phone}
-            </a>
+            <PhoneCta />
           </div>
         </div>
       </section>

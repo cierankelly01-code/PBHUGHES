@@ -68,7 +68,7 @@ export default function Header() {
             href={site.phoneHref}
             className="tnum rounded-sm bg-navy-800 px-4 py-2.5 text-[0.95rem] font-semibold text-on-navy transition-colors duration-[var(--dur-micro)] hover:bg-navy-700"
           >
-            {site.phone}
+            {site.phoneIsReal ? site.phone : "Get a quote"}
           </a>
         </nav>
 
@@ -112,9 +112,10 @@ export default function Header() {
         <div className="px-8 pb-12">
           <a
             href={site.phoneHref}
+            onClick={() => setOpen(false)}
             className="tnum block rounded-sm bg-paper py-4 text-center text-lg font-bold text-navy-900"
           >
-            Call {site.phone}
+            {site.phoneIsReal ? `Call ${site.phone}` : "Get a quote"}
           </a>
           <p className="mt-3 text-center text-sm text-on-navy-soft">
             Family run {`·`} {site.serviceArea}

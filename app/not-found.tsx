@@ -22,9 +22,11 @@ export default function NotFound() {
         >
           Back to the homepage
         </Link>
-        <a href={site.phoneHref} className="link-under tnum py-3.5 font-semibold">
-          {site.phone}
-        </a>
+        {site.phoneIsReal ? (
+          <a href={site.phoneHref} className="link-under tnum py-3.5 font-semibold">
+            {site.phone}
+          </a>
+        ) : null}
       </div>
     </main>
   );

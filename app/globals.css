@@ -28,7 +28,7 @@
   /* ---- colour: text ---- */
   --color-ink: #14202c;
   --color-ink-soft: #46525e;
-  --color-ink-faint: #6e7d8a;
+  --color-ink-faint: #5c6b79; /* AA at small sizes on paper (~5.4:1) */
   --color-on-navy: #eef1ec;
   --color-on-navy-soft: #a9bacb;
 
@@ -95,15 +95,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* subtle paper grain — the texture that reads "printed", not "screen" */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+/* subtle paper grain — the texture that reads "printed", not "screen".
+   Desktop-only: a full-viewport fixed layer is a paint cost cheap phones
+   shouldn't pay. */
+@media (min-width: 640px) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 
 h1, h2, h3, h4 {

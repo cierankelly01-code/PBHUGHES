@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { supabaseConfigured } from "@/lib/env";
+import { EmailLink, GasSafeBadge, PendingChip } from "@/components/site/Pending";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Ring PB Hughes on ${site.phone} or send the job details over — building maintenance, heating and refurbs across ${site.serviceArea}.`,
+  description: `Ring PB Hughes or send the job details over — building maintenance, heating and refurbs across ${site.serviceArea}.`,
 };
 
 const ERRORS: Record<string, string> = {
@@ -37,22 +38,37 @@ export default async function ContactPage({
           >
             The phone gets answered. Start there.
           </h1>
-          <a
-            data-reveal
-            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
-            href={site.phoneHref}
-            className="tnum mt-6 inline-block font-display text-[clamp(2.2rem,1.2rem+4.5vw,4.5rem)] font-bold tracking-tight text-navy-800 underline decoration-steel-light decoration-2 underline-offset-8 transition-colors hover:text-navy-600"
-          >
-            {site.phone}
-          </a>
-          <p
+
+          {site.phoneIsReal ? (
+            <a
+              data-reveal
+              style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+              href={site.phoneHref}
+              className="tnum mt-6 inline-block font-display text-[clamp(2.2rem,1.2rem+4.5vw,4.5rem)] font-bold tracking-tight text-navy-800 underline decoration-steel-light decoration-2 underline-offset-8 transition-colors hover:text-navy-600"
+            >
+              {site.phone}
+            </a>
+          ) : (
+            <p
+              data-reveal
+              style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+              className="mt-6 font-display text-[clamp(1.8rem,1rem+3.5vw,3.5rem)] font-bold tracking-tight text-steel-light"
+            >
+              0&#8202;— &#8202;— &#8202;— &#8202;— <PendingChip label="Number" />
+            </p>
+          )}
+
+          <div
             data-reveal
             style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
-            className="mt-4 max-w-[50ch] text-ink-soft"
+            className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3"
           >
-            Answered by a Hughes, not a call centre. If we&rsquo;re under a
-            floor when you ring, leave a message — we do call back.
-          </p>
+            <GasSafeBadge />
+            <p className="max-w-[44ch] text-ink-soft">
+              Answered by a Hughes, not a call centre. Under a floor when you
+              ring? Leave a message — we do call back.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -129,18 +145,47 @@ export default async function ContactPage({
                 </p>
               </form>
             ) : (
+              /* pre-launch state: the written path isn't live yet, so this
+                 card sells the phone call properly instead of apologising */
               <div className="mt-6 rounded-md border border-line bg-card p-8 shadow-[var(--shadow-card)]">
-                <p className="text-ink-soft">
-                  The enquiry form is being wired up. In the meantime ring{" "}
-                  <a href={site.phoneHref} className="link-under tnum font-semibold text-navy-800">
-                    {site.phone}
-                  </a>{" "}
-                  or email{" "}
-                  <a href={`mailto:${site.email}`} className="link-under font-semibold text-navy-800">
-                    {site.email}
-                  </a>
-                  .
+                <p className="font-display text-2xl font-bold text-navy-900">
+                  Skip the typing. Tell us down the phone.
                 </p>
+                <p className="mt-3 max-w-[48ch] text-ink-soft">
+                  Describe the job in your own words — what&rsquo;s broken, what
+                  you&rsquo;re planning, roughly where you are. Two minutes on
+                  the phone beats twenty in a form, and you&rsquo;ll get a
+                  straight answer on the spot.
+                </p>
+                <ul className="mt-6 space-y-3 border-t border-line pt-5 text-[0.95rem] text-ink-soft">
+                  <li className="flex items-baseline gap-3">
+                    <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 translate-y-[-1px] rounded-full bg-navy-700" />
+                    No call centre, no hold music — a Hughes answers
+                  </li>
+                  <li className="flex items-baseline gap-3">
+                    <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 translate-y-[-1px] rounded-full bg-navy-700" />
+                    Straight yes/no on whether it&rsquo;s our kind of job
+                  </li>
+                  <li className="flex items-baseline gap-3">
+                    <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 translate-y-[-1px] rounded-full bg-navy-700" />
+                    Rough price over the phone where we honestly can
+                  </li>
+                </ul>
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  {site.phoneIsReal ? (
+                    <a
+                      href={site.phoneHref}
+                      className="tnum rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy hover:bg-navy-700"
+                    >
+                      Call {site.phone}
+                    </a>
+                  ) : (
+                    <PendingChip label="Phone number" />
+                  )}
+                  <span className="text-sm text-ink-soft">
+                    or email <EmailLink className="link-under font-semibold text-navy-800" />
+                  </span>
+                </div>
               </div>
             )}
           </div>
@@ -162,11 +207,8 @@ export default async function ContactPage({
               </span>
               <span className="text-xs">Service area map — {site.serviceArea}</span>
             </div>
-            <p className="mt-6 text-sm text-ink-faint">
-              Email:{" "}
-              <a href={`mailto:${site.email}`} className="link-under font-medium">
-                {site.email}
-              </a>
+            <p className="mt-6 text-sm text-ink-soft">
+              Email: <EmailLink className="link-under font-medium" />
             </p>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { services } from "@/lib/services";
 import { featuredProjects } from "@/lib/projects";
 import { testimonials } from "@/lib/testimonials";
 import PhotoSlot from "@/components/site/PhotoSlot";
+import { GasSafeBadge, PhoneCta } from "@/components/site/Pending";
 
 export default function HomePage() {
   return (
@@ -21,7 +22,7 @@ export default function HomePage() {
             <h1
               data-reveal
               style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
-              className="mt-5 max-w-[13ch] text-[length:var(--text-display)] font-bold leading-[1.02] tracking-[-0.025em] text-navy-900"
+              className="mt-5 max-w-[15ch] text-[length:var(--text-display)] font-bold leading-[1.02] tracking-[-0.025em] text-navy-900"
             >
               Building and maintaining homes {heritageLine()}.
             </h1>
@@ -39,35 +40,31 @@ export default function HomePage() {
               style={{ "--reveal-delay": "240ms" } as React.CSSProperties}
               className="mt-9 flex flex-wrap items-center gap-4"
             >
-              <a
-                href={site.phoneHref}
-                className="tnum rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy transition-colors duration-[var(--dur-micro)] hover:bg-navy-700"
-              >
-                Call {site.phone}
-              </a>
+              <PhoneCta />
               <Link
-                href="/contact"
+                href={site.phoneIsReal ? "/contact" : "/services"}
                 className="link-under py-3.5 font-semibold text-navy-800"
               >
-                Get a quote
+                {site.phoneIsReal ? "Get a quote" : "See what we do"}
               </Link>
             </div>
-            <p
+            <div
               data-reveal
               style={{ "--reveal-delay": "300ms" } as React.CSSProperties}
-              className="mt-3 text-sm text-ink-faint"
+              className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2"
             >
-              Answered by a Hughes, not a call centre.
-            </p>
+              <GasSafeBadge />
+              <p className="text-sm text-ink-faint">Answered by a Hughes, not a call centre.</p>
+            </div>
           </div>
 
           {/* trust plate — the brass-plaque moment, steel not brass */}
           <aside
             data-reveal
             style={{ "--reveal-delay": "200ms" } as React.CSSProperties}
-            className="self-center"
+            className="self-start lg:mt-12"
           >
-            <div className="rounded-md border border-line bg-card p-7 shadow-[var(--shadow-card)]">
+            <div className="rounded-md border border-line bg-card p-8 shadow-[var(--shadow-raised)]">
               <p className="font-display text-5xl font-bold tracking-tight text-navy-900">
                 50<span className="text-steel">yrs</span>
               </p>
@@ -209,7 +206,7 @@ export default function HomePage() {
       <section className="border-t border-line bg-paper-deep/60">
         <div className="mx-auto max-w-6xl px-5 py-[length:var(--space-section)] sm:px-8">
           <h2 data-reveal className="text-[length:var(--text-h2)] text-navy-900">
-            What customers say
+            References, not reviews.
           </h2>
           {testimonials.length > 0 ? (
             <div className="mt-12 grid gap-8 md:grid-cols-3">
@@ -252,19 +249,15 @@ export default function HomePage() {
             Tell us what needs doing.
           </h2>
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={site.phoneHref}
-              className="tnum rounded-sm bg-navy-800 px-6 py-3.5 text-lg font-semibold text-on-navy transition-colors duration-[var(--dur-micro)] hover:bg-navy-700"
-            >
-              Call {site.phone}
-            </a>
+            <PhoneCta />
             <Link href="/contact" className="link-under py-3.5 font-semibold text-navy-800">
               Or send the details over
             </Link>
           </div>
-          <p data-reveal className="mt-3 text-sm text-ink-faint">
-            Straight answer, honest price. No obligation.
-          </p>
+          <div data-reveal className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <GasSafeBadge />
+            <p className="text-sm text-ink-faint">Straight answer, honest price. No obligation.</p>
+          </div>
         </div>
       </section>
     </>

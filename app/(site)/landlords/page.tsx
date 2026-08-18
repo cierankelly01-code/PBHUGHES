@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import LandlordEnquiryForm from "@/components/site/LandlordEnquiryForm";
+import { GasSafeBadge } from "@/components/site/Pending";
 
 export const metadata: Metadata = {
   title: "For landlords & investors",
@@ -66,9 +67,18 @@ export default function LandlordsPage() {
             >
               Book a portfolio walkthrough
             </a>
-            <a href={site.phoneHref} className="link-under tnum py-3.5 font-semibold">
-              or call {site.phone}
-            </a>
+            {site.phoneIsReal ? (
+              <a href={site.phoneHref} className="link-under tnum py-3.5 font-semibold">
+                or call {site.phone}
+              </a>
+            ) : null}
+          </div>
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "300ms" } as React.CSSProperties}
+            className="mt-6"
+          >
+            <GasSafeBadge tone="navy" />
           </div>
         </div>
       </section>
@@ -185,12 +195,29 @@ export default function LandlordsPage() {
               what&rsquo;s on your plate and we&rsquo;ll come back with how
               we&rsquo;d run it — and what it&rsquo;d cost.
             </p>
-            <p data-reveal className="mt-6 text-sm text-ink-faint">
-              Prefer to talk?{" "}
-              <a href={site.phoneHref} className="link-under tnum font-semibold text-navy-800">
-                {site.phone}
-              </a>
-            </p>
+            {site.phoneIsReal ? (
+              <p data-reveal className="mt-6 text-sm text-ink-faint">
+                Prefer to talk?{" "}
+                <a href={site.phoneHref} className="link-under tnum font-semibold text-navy-800">
+                  {site.phone}
+                </a>
+              </p>
+            ) : null}
+            {/* proof where the decision happens — capabilities, not invented numbers */}
+            <ul data-reveal className="mt-8 space-y-3 border-t border-line pt-6 text-[0.95rem] text-ink-soft">
+              <li className="flex items-baseline gap-3">
+                <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 translate-y-[-1px] rounded-full bg-navy-700" />
+                CP12s issued in-house by Gas Safe registered engineers
+              </li>
+              <li className="flex items-baseline gap-3">
+                <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 translate-y-[-1px] rounded-full bg-navy-700" />
+                Every cert date tracked — renewal call before it lapses
+              </li>
+              <li className="flex items-baseline gap-3">
+                <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 translate-y-[-1px] rounded-full bg-navy-700" />
+                Photo log kept on every job across your portfolio
+              </li>
+            </ul>
           </div>
           <div data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             <LandlordEnquiryForm />
