@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import LandlordEnquiryForm from "@/components/site/LandlordEnquiryForm";
 import { GasSafeBadge } from "@/components/site/Pending";
+import { supabaseConfigured } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "For landlords & investors",
@@ -65,7 +66,9 @@ export default function LandlordsPage() {
               href="#enquiry"
               className="rounded-sm bg-paper px-6 py-3.5 text-lg font-semibold text-navy-900 transition-transform duration-[var(--dur-micro)] hover:-translate-y-0.5"
             >
-              Book a portfolio walkthrough
+              {supabaseConfigured || site.phoneIsReal
+                ? "Book a portfolio walkthrough"
+                : "What a walkthrough covers"}
             </a>
             {site.phoneIsReal ? (
               <a href={site.phoneHref} className="link-under tnum py-3.5 font-semibold">

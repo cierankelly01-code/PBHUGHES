@@ -39,7 +39,7 @@ export default async function ProjectsPage() {
           >
             {hasRealWork
               ? "Drag the slider on any refurb to see what it looked like when we got the keys. Every photo here is a real job — no stock, no staging."
-              : "We're pulling the photo archive together now — the entries below show how it'll look. When they're up, every photo will be a real job: no stock, no staging. Want to see finished work today? Ring us and we'll show you directly."}
+              : `We're pulling the photo archive together now — the worked examples below show the shape of it. When the photos land, every one will be from a real job: no stock, no staging${site.phoneIsReal ? ". Want to see finished work today? Ring us and we'll show you directly" : ""}.`}
           </p>
           <div data-reveal style={{ "--reveal-delay": "220ms" } as React.CSSProperties}>
             <ProjectsGrid projects={projects} />

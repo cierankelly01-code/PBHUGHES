@@ -10,6 +10,14 @@ export const metadata: Metadata = {
 };
 
 /**
+ * Flip to true once real scans are dropped into /public/archive — the
+ * timeline then renders full archival photo frames instead of the compact
+ * "archive photo to follow" chips (six empty frames read as absence, not
+ * honesty).
+ */
+const ARCHIVE_READY = false;
+
+/**
  * Milestones — `pendingYear` renders as a designed "to confirm" chip until
  * the family supplies real dates (CLIENT_TODO.md). Never invent years.
  */
@@ -147,18 +155,23 @@ export default function AboutPage() {
                 </h2>
                 <p className="mt-3 max-w-[56ch] text-ink-soft">{m.body}</p>
                 {m.archive ? (
-                  <figure className="archival mt-6 max-w-sm">
-                    <PhotoSlot
-                      src={m.archive.src}
-                      alt={m.archive.caption}
-                      label={m.archive.label}
-                      aspect="aspect-[4/3]"
-                      placeholder
-                    />
-                    <figcaption className="mt-2 text-sm italic text-ink-faint">
-                      {m.archive.caption}
-                    </figcaption>
-                  </figure>
+                  ARCHIVE_READY ? (
+                    <figure className="archival mt-6 max-w-sm">
+                      <PhotoSlot
+                        src={m.archive.src}
+                        alt={m.archive.caption}
+                        label={m.archive.label}
+                        aspect="aspect-[4/3]"
+                      />
+                      <figcaption className="mt-2 text-sm italic text-ink-faint">
+                        {m.archive.caption}
+                      </figcaption>
+                    </figure>
+                  ) : (
+                    <p className="mt-4" data-drop-path={`/public${m.archive.src}`}>
+                      <PendingChip label={m.archive.label} />
+                    </p>
+                  )
                 ) : null}
               </li>
             ))}

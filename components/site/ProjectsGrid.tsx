@@ -50,7 +50,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
                   {p.title.replace("[PLACEHOLDER] ", "")}
                   {p.placeholder ? (
                     <span className="ml-3 align-middle rounded-xs bg-warn-soft px-2 py-1 text-[0.6rem] font-sans font-bold uppercase tracking-[0.15em] text-warn">
-                      Example entry
+                      Worked example — not a real job
                     </span>
                   ) : null}
                 </h2>

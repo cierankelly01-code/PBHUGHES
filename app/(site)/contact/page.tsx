@@ -38,7 +38,7 @@ export default async function ContactPage({
           >
             {site.phoneIsReal
               ? "The phone gets answered. Start there."
-              : "Tell us what needs doing. We'll ring you back."}
+              : "Here's how reaching us will work."}
           </h1>
 
           {site.phoneIsReal ? (
@@ -147,19 +147,24 @@ export default async function ContactPage({
                 <p className="mt-3 text-sm text-ink-faint">
                   No obligation. We&rsquo;ll ring you back with a straight answer.
                 </p>
+                <p className="mt-5 border-t border-line pt-4 text-sm text-ink-soft">
+                  Gas Safe registered {`·`} Fully insured {`·`} References from
+                  recent customers on request
+                </p>
               </form>
             ) : (
               /* pre-launch state: the written path isn't live yet, so this
                  card sells the phone call properly instead of apologising */
               <div className="mt-6 rounded-md border border-line bg-card p-8 shadow-[var(--shadow-card)]">
                 <p className="font-display text-2xl font-bold text-navy-900">
-                  Skip the typing. Tell us down the phone.
+                  {site.phoneIsReal
+                    ? "Skip the typing. Tell us down the phone."
+                    : "One number, answered by a Hughes."}
                 </p>
                 <p className="mt-3 max-w-[48ch] text-ink-soft">
-                  Describe the job in your own words — what&rsquo;s broken, what
-                  you&rsquo;re planning, roughly where you are. Two minutes on
-                  the phone beats twenty in a form, and you&rsquo;ll get a
-                  straight answer on the spot.
+                  {site.phoneIsReal
+                    ? "Describe the job in your own words — what's broken, what you're planning, roughly where you are. Two minutes on the phone beats twenty in a form, and you'll get a straight answer on the spot."
+                    : "The number and the enquiry form are the last two pieces going onto this page. When they're live, this is the deal:"}
                 </p>
                 <ul className="mt-6 space-y-3 border-t border-line pt-5 text-[0.95rem] text-ink-soft">
                   <li className="flex items-baseline gap-3">
@@ -184,12 +189,19 @@ export default async function ContactPage({
                       Call {site.phone}
                     </a>
                   ) : (
-                    <PendingChip label="Phone number" />
+                    <PendingChip label="Phone & form" />
                   )}
-                  <span className="text-sm text-ink-soft">
-                    or email <EmailLink className="link-under font-semibold text-navy-800" />
-                  </span>
+                  {site.emailIsReal ? (
+                    <span className="text-sm text-ink-soft">
+                      or email <EmailLink className="link-under font-semibold text-navy-800" />
+                    </span>
+                  ) : null}
                 </div>
+                {/* proof at the decision point */}
+                <p className="mt-6 border-t border-line pt-4 text-sm text-ink-soft">
+                  Gas Safe registered {`·`} Fully insured {`·`} References from
+                  recent customers on request
+                </p>
               </div>
             )}
           </div>

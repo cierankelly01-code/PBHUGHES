@@ -22,7 +22,7 @@ export default function BeforeAfter({
 
   return (
     <figure>
-      <div className="relative aspect-[4/3] select-none overflow-hidden rounded-md border border-line">
+      <div className="ba relative aspect-[4/3] select-none overflow-hidden rounded-md border border-line">
         {/* AFTER — full bleed underneath. Placeholder panels stay bare —
             the corner chips label the sides; drop-in paths live in data attrs. */}
         {placeholder ? (
@@ -50,7 +50,7 @@ export default function BeforeAfter({
           className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-paper shadow-[0_0_0_1px_rgb(20_32_44/0.25)]"
           style={{ left: `${pos}%` }}
         >
-          <span className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-paper text-navy-900 shadow-[var(--shadow-raised)]">
+          <span className="ba-handle absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-paper text-navy-900 shadow-[var(--shadow-raised)]">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M8.6 7.4 4 12l4.6 4.6 1.4-1.4L6.8 12l3.2-3.2-1.4-1.4zm6.8 0-1.4 1.4 3.2 3.2-3.2 3.2 1.4 1.4L20 12l-4.6-4.6z" />
             </svg>

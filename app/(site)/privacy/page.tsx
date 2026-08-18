@@ -21,9 +21,10 @@ export default function PrivacyPage() {
           <div>
             <h2 className="font-display text-2xl font-bold text-navy-900">The short version</h2>
             <p className="mt-3">
-              If you fill in a form on this site, we get the details you typed
-              and we use them to ring or email you back about your job. That&rsquo;s
-              it. We don&rsquo;t sell your details, we don&rsquo;t send marketing, and
+              If you get in touch through this site — by enquiry form once
+              it&rsquo;s live, or by phone or email — we get the details you give
+              us and we use them to ring or email you back about your job.
+              That&rsquo;s it. We don&rsquo;t sell your details, we don&rsquo;t send marketing, and
               this site sets no advertising or analytics cookies — only the
               essential ones needed for the site to work.
             </p>

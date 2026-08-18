@@ -29,20 +29,26 @@ export interface Project {
 
 export const PROJECT_TYPES: ProjectType[] = ["Refurb", "Extension", "Heating", "Maintenance"];
 
+/**
+ * The three entries below are WORKED EXAMPLES describing what a typical job
+ * of each type involves — deliberately generic, no invented outcomes, no
+ * fake locations. Replace with real jobs (real titles, locations,
+ * descriptions, photos) and set `placeholder: false`.
+ */
 export const projects: Project[] = [
   {
     slug: "placeholder-terrace-refurb",
-    title: "[PLACEHOLDER] Full terrace refurbishment",
-    location: "Solihull",
+    title: "[PLACEHOLDER] What a full terrace refurb involves",
+    location: "Worked example",
     type: "Refurb",
     description:
-      "[PLACEHOLDER — replace with a real job] Bought at auction, handed to us the same week. New heating, rewire coordination, two bathrooms, decorated throughout. Tenant moved in eight weeks later.",
+      "[PLACEHOLDER — replace with a real job] A typical rent-ready refurb: heating system, rewire coordination, bathrooms, kitchen, decorated through — one firm running the whole job from keys to tenant.",
     images: ["/projects/placeholder-terrace-refurb/01.jpg"],
     beforeAfter: [
       {
         before: "/projects/placeholder-terrace-refurb/before-01.jpg",
         after: "/projects/placeholder-terrace-refurb/after-01.jpg",
-        caption: "Kitchen, before and after",
+        caption: "Before/after pairs from real refurbs will sit here",
       },
     ],
     featured: true,
@@ -50,22 +56,22 @@ export const projects: Project[] = [
   },
   {
     slug: "placeholder-rear-extension",
-    title: "[PLACEHOLDER] Single-storey rear extension",
-    location: "Shirley",
+    title: "[PLACEHOLDER] What a rear extension involves",
+    location: "Worked example",
     type: "Extension",
     description:
-      "[PLACEHOLDER — replace with a real job] Kitchen-diner extension with bifolds, underfloor heating run off the existing boiler, finished plaster to paint.",
+      "[PLACEHOLDER — replace with a real job] A typical single-storey extension: footings to final coat, kitchen-diner layouts, heating extended off the existing system, finished plaster to paint.",
     images: ["/projects/placeholder-rear-extension/01.jpg"],
     featured: true,
     placeholder: true,
   },
   {
     slug: "placeholder-boiler-system",
-    title: "[PLACEHOLDER] Full heating system replacement",
-    location: "Knowle",
+    title: "[PLACEHOLDER] What a heating replacement involves",
+    location: "Worked example",
     type: "Heating",
     description:
-      "[PLACEHOLDER — replace with a real job] Old back boiler out, new combi in, seven rads swapped, system flushed and certified. Done in three days.",
+      "[PLACEHOLDER — replace with a real job] A typical full swap: old boiler out, new one in, radiators changed where needed, system flushed, certified and handed over with the paperwork.",
     images: ["/projects/placeholder-boiler-system/01.jpg"],
     featured: true,
     placeholder: true,

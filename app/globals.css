@@ -190,6 +190,16 @@ p { text-wrap: pretty; }
 .link-under:focus-visible { background-size: 100% 1px; }
 
 /* ============================================================
+   before/after slider — the real control is an invisible range
+   input, so keyboard focus is surfaced on the visible handle
+   ============================================================ */
+
+.ba:has(input:focus-visible) .ba-handle {
+  outline: 2px solid var(--color-navy-600);
+  outline-offset: 3px;
+}
+
+/* ============================================================
    about-page timeline — hairline spine that draws itself with
    scroll (CSS scroll-driven animation; static spine as fallback)
    ============================================================ */
