@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { PROJECT_TYPES, projects, type ProjectType } from "@/lib/projects";
+import { PROJECT_TYPES, type Project, type ProjectType } from "@/lib/projects";
 import PhotoSlot from "@/components/site/PhotoSlot";
 import BeforeAfter from "@/components/site/BeforeAfter";
 
-export default function ProjectsGrid() {
+export default function ProjectsGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<ProjectType | "All">("All");
   const shown = filter === "All" ? projects : projects.filter((p) => p.type === filter);
 
