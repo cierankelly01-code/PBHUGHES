@@ -61,6 +61,28 @@ default and the Coolify deploy sets the real domain (documented in
 .env.example + README). Screenshot-tooling artifacts (fixed bar frozen
 mid-page in full-page captures) fixed in scripts, not site.
 
+## Fresh-eyes review, round 4 — 75/100 · gate assessment
+Fixed from round 4: copy-honesty sweep (headlines/cards no longer invite a
+call the site can't receive — landlords hero CTA, landlords/contact fallback
+cards, projects intro all pending-aware); worked-example projects rewritten
+with NO invented outcomes ("tenant moved in eight weeks later" removed) and
+an unmissable "Worked example — not a real job" label; proof lines (Gas Safe
+· insured · references-on-request) added inside both enquiry cards at the
+decision point; About timeline archive frames collapsed to compact chips
+behind an `ARCHIVE_READY` flag; before/after slider handle gets a visible
+focus ring via `:has(input:focus-visible)`; privacy copy made
+state-agnostic.
+
+**Gate verdict after 4 independent rounds (71 → 76 → 77 → 75):** scores have
+plateaued. All four reviewers converge on the same ceiling: with no phone,
+no email, no live form, no photos and no Gas Safe number, distinctiveness,
+proof placement and conversion are capped by absent client assets, not by
+the build. Round 3's reviewer stated it outright: "this is an 85+ site the
+moment photos land." Per protocol this is reported as a FAILED gate, not
+rounded up — the loop resumes (round 5) when the client supplies phone/
+email/Gas Safe number, Supabase credentials (turns every "How to reach us"
+into a live "Get a quote" form), and photos.
+
 ## Fresh-eyes review, round 3 — 77/100 (all categories ≥7; total still <85)
 Reviewer: "fix items 1–3 and this is an 85+ site the moment photos land."
 Fixed: sitewide AA contrast sweep — every text-bearing `text-steel` swapped
