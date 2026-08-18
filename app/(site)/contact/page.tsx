@@ -1,0 +1,176 @@
+import type { Metadata } from "next";
+import { site } from "@/lib/site";
+import { services } from "@/lib/services";
+import { supabaseConfigured } from "@/lib/env";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: `Ring PB Hughes on ${site.phone} or send the job details over — building maintenance, heating and refurbs across ${site.serviceArea}.`,
+};
+
+const ERRORS: Record<string, string> = {
+  invalid: "Something in the form didn't look right — check the fields and try again, or just ring us.",
+  rate: "That's a few tries in a row — give it ten minutes, or ring us and we'll sort it now.",
+  unavailable: "The form couldn't send just now. Ring us instead — it's quicker anyway.",
+};
+
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error } = await searchParams;
+  const errorMsg = error ? (ERRORS[error] ?? ERRORS.unavailable) : null;
+
+  return (
+    <>
+      {/* ============ PHONE-FIRST HERO ============ */}
+      <section>
+        <div className="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-8 sm:pt-24">
+          <p data-reveal className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
+            Contact
+          </p>
+          <h1
+            data-reveal
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+            className="mt-5 max-w-[16ch] text-[length:var(--text-h1)] font-bold text-navy-900"
+          >
+            The phone gets answered. Start there.
+          </h1>
+          <a
+            data-reveal
+            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+            href={site.phoneHref}
+            className="tnum mt-6 inline-block font-display text-[clamp(2.2rem,1.2rem+4.5vw,4.5rem)] font-bold tracking-tight text-navy-800 underline decoration-steel-light decoration-2 underline-offset-8 transition-colors hover:text-navy-600"
+          >
+            {site.phone}
+          </a>
+          <p
+            data-reveal
+            style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
+            className="mt-4 max-w-[50ch] text-ink-soft"
+          >
+            Answered by a Hughes, not a call centre. If we&rsquo;re under a
+            floor when you ring, leave a message — we do call back.
+          </p>
+        </div>
+      </section>
+
+      {/* ============ FORM + SERVICE AREA ============ */}
+      <section className="border-t border-line bg-paper-deep/60">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-[length:var(--space-section)] sm:px-8 lg:grid-cols-[1.3fr_1fr]">
+          <div data-reveal>
+            <h2 className="text-[length:var(--text-h3)] font-bold text-navy-900">
+              Rather write it down?
+            </h2>
+
+            {errorMsg ? (
+              <p
+                role="alert"
+                className="mt-5 rounded-sm border border-[var(--color-danger)] bg-danger-soft px-4 py-3 text-[0.95rem] font-medium text-danger"
+              >
+                {errorMsg}
+              </p>
+            ) : null}
+
+            {supabaseConfigured ? (
+              <form method="post" action="/api/enquiry" className="mt-6 rounded-md border border-line bg-card p-6 shadow-[var(--shadow-card)] sm:p-8">
+                <input type="hidden" name="kind" value="contact" />
+                <div className="hp" aria-hidden="true">
+                  <label htmlFor="c-company">Leave this field blank</label>
+                  <input id="c-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="label" htmlFor="c-name">Your name</label>
+                    <input className="input" id="c-name" name="name" type="text" required autoComplete="name" />
+                  </div>
+                  <div>
+                    <label className="label" htmlFor="c-phone">Phone</label>
+                    <input className="input" id="c-phone" name="phone" type="tel" required autoComplete="tel" />
+                  </div>
+                  <div>
+                    <label className="label" htmlFor="c-email">Email</label>
+                    <input className="input" id="c-email" name="email" type="email" required autoComplete="email" />
+                  </div>
+                  <div>
+                    <label className="label" htmlFor="c-job">What kind of job?</label>
+                    <select className="input" id="c-job" name="job_type" defaultValue="heating-gas" required>
+                      {services.map((s) => (
+                        <option key={s.anchor} value={s.anchor}>
+                          {s.title}
+                        </option>
+                      ))}
+                      <option value="not-sure">Not sure — it's just broken</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="label" htmlFor="c-message">What needs doing?</label>
+                    <textarea
+                      className="input"
+                      id="c-message"
+                      name="message"
+                      rows={5}
+                      required
+                      placeholder="e.g. Boiler's cutting out after ten minutes, house in B90"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="mt-7 w-full rounded-sm bg-navy-800 px-6 py-4 text-lg font-semibold text-on-navy transition-colors duration-[var(--dur-micro)] hover:bg-navy-700 sm:w-auto"
+                >
+                  Send it over
+                </button>
+                <p className="mt-3 text-sm text-ink-faint">
+                  No obligation. We&rsquo;ll ring you back with a straight answer.
+                </p>
+              </form>
+            ) : (
+              <div className="mt-6 rounded-md border border-line bg-card p-8 shadow-[var(--shadow-card)]">
+                <p className="text-ink-soft">
+                  The enquiry form is being wired up. In the meantime ring{" "}
+                  <a href={site.phoneHref} className="link-under tnum font-semibold text-navy-800">
+                    {site.phone}
+                  </a>{" "}
+                  or email{" "}
+                  <a href={`mailto:${site.email}`} className="link-under font-semibold text-navy-800">
+                    {site.email}
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+            <h2 className="text-[length:var(--text-h3)] font-bold text-navy-900">Where we work</h2>
+            <p className="mt-4 max-w-[44ch] text-ink-soft">
+              Based in {site.serviceArea}. If you&rsquo;re not sure whether
+              we cover you, ring — for the right job we travel.
+            </p>
+            {/* map placeholder — no API-key dependency in v1 */}
+            <div
+              role="img"
+              aria-label={`Map of our service area: ${site.serviceArea} (map to follow)`}
+              className="mt-6 flex aspect-[4/3] flex-col justify-between rounded-md border border-line bg-paper-deep p-4 text-ink-faint"
+            >
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em]">
+                Map to follow
+              </span>
+              <span className="text-xs">Service area map — {site.serviceArea}</span>
+            </div>
+            <p className="mt-6 text-sm text-ink-faint">
+              Email:{" "}
+              <a href={`mailto:${site.email}`} className="link-under font-medium">
+                {site.email}
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

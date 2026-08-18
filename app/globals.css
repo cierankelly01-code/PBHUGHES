@@ -137,6 +137,40 @@ p { text-wrap: pretty; }
 .tnum { font-variant-numeric: tabular-nums; }
 
 /* ============================================================
+   forms — shared by contact + landlord enquiry
+   ============================================================ */
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--color-ink);
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: var(--color-ink);
+  transition: border-color var(--dur-micro) ease;
+}
+.input:hover { border-color: var(--color-steel-light); }
+.input:focus-visible { outline-offset: 0; border-color: var(--color-navy-600); }
+
+/* honeypot — off-screen, not display:none (bots skip display:none) */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ============================================================
    link underline animation (public site prose + nav)
    ============================================================ */
 
@@ -150,6 +184,57 @@ p { text-wrap: pretty; }
 }
 .link-under:hover,
 .link-under:focus-visible { background-size: 100% 1px; }
+
+/* ============================================================
+   about-page timeline — hairline spine that draws itself with
+   scroll (CSS scroll-driven animation; static spine as fallback)
+   ============================================================ */
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 8px;
+  width: 1px;
+  background: var(--color-steel-light);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline::before {
+      transform-origin: top;
+      animation: timeline-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 60%;
+    }
+  }
+}
+
+@keyframes timeline-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 10px;
+  left: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-navy-700);
+  box-shadow: 0 0 0 4px var(--color-paper-deep);
+}
+
+/* archival scan treatment — mat frame + warm paper, no fake ageing */
+.archival > div,
+.archival > [role="img"] {
+  border: 8px solid var(--color-card);
+  outline: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  border-radius: 2px;
+}
 
 /* ============================================================
    reveal system — IntersectionObserver adds .is-visible;
