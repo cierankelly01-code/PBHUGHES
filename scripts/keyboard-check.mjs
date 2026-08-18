@@ -51,7 +51,11 @@ const browser = await chromium.launch();
   if (expanded !== "true") failures.push("aria-expanded not updated on open");
   await page.locator("#mobile-menu a", { hasText: "Services" }).click();
   await page.waitForURL("**/services");
-  if (await page.locator("#mobile-menu").isVisible()) failures.push("mobile menu stayed open after nav");
+  // menu closes via opacity/inert (animated), not display:none
+  const closed = await page
+    .locator("#mobile-menu")
+    .evaluate((el) => getComputedStyle(el).opacity === "0" && el.inert === true);
+  if (!closed) failures.push("mobile menu stayed open after nav");
   await page.close();
 }
 
